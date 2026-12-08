@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Clínica · Recorrido virtual</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #101317; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #e9edf2; }
+    #unity-canvas { width: 100vw; height: 100vh; display: block; background: #101317; outline: none; }
+    #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #101317; transition: opacity .6s; }
+    #carga h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: .3px; }
+    #carga p { margin: 0; font-size: 15px; color: #9aa6b4; text-align: center; max-width: 520px; padding: 0 24px; line-height: 1.5; }
+    #barra { width: min(420px, 70vw); height: 6px; border-radius: 3px; background: #262c35; overflow: hidden; }
+    #barra > div { height: 100%; width: 0%; background: #2f7fc1; transition: width .2s; }
+    #estado { font-variant-numeric: tabular-nums; }
+    #error { color: #ffb4a8; display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="carga">
+    <h1>Clínica · Recorrido virtual</h1>
+    <div id="barra"><div id="relleno"></div></div>
+    <p id="estado">Cargando… 0 %</p>
+    <p>Ábrelo en un computador con Chrome o Edge actualizados. La primera carga descarga unos 65 MB; las siguientes son más rápidas.</p>
+    <p id="error"></p>
+  </div>
+  <script src="Build/Clinica_Recorrido_Web.loader.js"></script>
+  <script>
+    const estado = document.getElementById("estado"), relleno = document.getElementById("relleno");
+    function fallo(msg) {
+      const el = document.getElementById("error");
+      el.style.display = "block"; el.textContent = "No se pudo cargar el recorrido: " + msg; estado.textContent = "";
+    }
+    const B = "Build/Clinica_Recorrido_Web";
+    const config = {
+      arguments: [],
+      dataUrl: B + ".data.unityweb",
+      frameworkUrl: B + ".framework.js.unityweb",
+      codeUrl: B + ".wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Neural Frames IA Studio",
+      productName: "Clinica - Recorrido Virtual",
+      productVersion: "0.1.0",
+      showBanner: (msg, type) => { if (type === "error") fallo(msg); else console.warn(msg); },
+    };
+    const canvas = document.getElementById("unity-canvas");
+    createUnityInstance(canvas, config, (p) => {
+      const pct = Math.round(p * 100);
+      relleno.style.width = pct + "%";
+      estado.textContent = pct < 90 ? "Cargando… " + pct + " %" : "Iniciando el recorrido…";
+    }).then(() => {
+      const c = document.getElementById("carga");
+      c.style.opacity = "0"; setTimeout(() => c.remove(), 700);
+      canvas.focus();
+    }).catch((e) => fallo(e && e.message ? e.message : e));
+  </script>
+</body>
+</html>
