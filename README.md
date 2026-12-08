@@ -2,7 +2,12 @@
 
 Recorrido interactivo en tiempo real del edificio de la clínica (exterior + piso 4 de muestra).
 
-## Cómo probarlo
+## Verlo en el navegador (sin instalar nada)
+**https://safetyvr360-tech.github.io/clinica-recorrido-virtual/**
+
+Computador con Chrome o Edge actualizados. La primera carga descarga unos 65 MB.
+
+## Versión de Windows (máxima calidad)
 1. En GitHub: **Code → Download ZIP** y descomprime la carpeta completa.
 2. Abre `ClinicaRecorrido.exe` (Windows 10/11 de 64 bits, tarjeta gráfica con DirectX 12).
 3. Si Windows SmartScreen avisa, pulsa **Más información → Ejecutar de todas formas**.
